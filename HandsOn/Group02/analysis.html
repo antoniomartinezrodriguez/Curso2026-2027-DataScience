@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,187 +10,365 @@
 
     <h2>1. Introduction</h2>
 
-    <p>This dataset contains information about BiciMAD stations in Madrid.
-    Within this dataset, we can find different types of information related to the operation of BiciMAD in Madrid,
-    such as station locations, coordinates, and whether the stations are available or unavailable.
-    The dataset was obtained from the Madrid City Council Open Data Portal.</p>
+    <p>
+        This dataset contains information about BiciMAD stations in Madrid,
+        including their names, addresses, capacities, operational states
+        and geographical coordinates.
+        The dataset was obtained from the Madrid City Council Open Data Portal.
+    </p>
 
     <h2>2. Dataset Structure</h2>
 
-    <p>The dataset contains 631 records and 12 columns.
-    Each row represents a BiciMAD station. Each column contains a characteristic of the station,
-    such as its name, address, or capacity.</p>
+    <p>
+        The original dataset contains 631 records and 12 columns.
+        Each row represents a BiciMAD station.
+    </p>
 
-    <table>
-        <tr>
-            <th>Column</th>
-            <th>Description</th>
-            <th>Data Type</th>
-        </tr>
-        <tr>
-            <td>OBJECTID</td>
-            <td>Identifier of each record</td>
-            <td>Integer</td>
-        </tr>
-        <tr>
-            <td>Activate</td>
-            <td>Indicates if the station is activated</td>
-            <td>Integer</td>
-        </tr>
-        <tr>
-            <td>Address</td>
-            <td>Address of the BiciMAD station</td>
-            <td>String</td>
-        </tr>
-        <tr>
-            <td>PosicionSTR</td>
-            <td>Geographical position of the station in text format</td>
-            <td>String</td>
-        </tr>
-        <tr>
-            <td>Ligth</td>
-            <td>Numeric indicator related to the station</td>
-            <td>Integer</td>
-        </tr>
-        <tr>
-            <td>Name</td>
-            <td>Name of the BiciMAD station</td>
-            <td>String</td>
-        </tr>
-        <tr>
-            <td>NoAvailable</td>
-            <td>Indicates if the station is unavailable</td>
-            <td>Integer</td>
-        </tr>
-        <tr>
-            <td>number</td>
-            <td>Identification number of the station</td>
-            <td>Integer</td>
-        </tr>
-        <tr>
-            <td>TotalBases</td>
-            <td>Total number of bicycle docking spaces</td>
-            <td>Integer</td>
-        </tr>
-        <tr>
-            <td>State</td>
-            <td>State recorded for the station</td>
-            <td>String</td>
-        </tr>
-        <tr>
-            <td>POINT_X</td>
-            <td>Geographical X coordinate of the station</td>
-            <td>Decimal</td>
-        </tr>
-        <tr>
-            <td>POINT_Y</td>
-            <td>Geographical Y coordinate of the station</td>
-            <td>Decimal</td>
-        </tr>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Column</th>
+                <th>Description</th>
+                <th>Data Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>OBJECTID</td>
+                <td>Identifier of each record</td>
+                <td>Integer</td>
+            </tr>
+            <tr>
+                <td>Activate</td>
+                <td>Activation indicator: 1 or 0</td>
+                <td>Integer in the original CSV; boolean after cleaning</td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td>Postal address of the station</td>
+                <td>String</td>
+            </tr>
+            <tr>
+                <td>PosicionSTR</td>
+                <td>Geographical position expressed as text</td>
+                <td>String</td>
+            </tr>
+            <tr>
+                <td>Ligth</td>
+                <td>Occupancy indicator, interpreted by the ontology</td>
+                <td>Integer</td>
+            </tr>
+            <tr>
+                <td>Name</td>
+                <td>Name of the station</td>
+                <td>String</td>
+            </tr>
+            <tr>
+                <td>NoAvailable</td>
+                <td>Unavailability indicator: 1 or 0</td>
+                <td>Integer in the original CSV; boolean after cleaning</td>
+            </tr>
+            <tr>
+                <td>number</td>
+                <td>
+                    Station identifier. Stored as text because some identifiers
+                    contain letters or other characters, such as 25A or 508-old.
+                </td>
+                <td>String</td>
+            </tr>
+            <tr>
+                <td>TotalBases</td>
+                <td>Total number of docking spaces</td>
+                <td>Non-negative integer</td>
+            </tr>
+            <tr>
+                <td>State</td>
+                <td>Operational state of the station</td>
+                <td>String</td>
+            </tr>
+            <tr>
+                <td>POINT_X</td>
+                <td>Longitude</td>
+                <td>Decimal</td>
+            </tr>
+            <tr>
+                <td>POINT_Y</td>
+                <td>Latitude</td>
+                <td>Decimal</td>
+            </tr>
+        </tbody>
     </table>
 
     <h2>3. Data Analysis</h2>
 
     <h3>3.1. Station Capacity</h3>
 
-    <p>The 'TotalBases' column indicates how many docking points each station has.
-    According to the data, the minimum capacity is 0, the maximum is 43,
-    the mean is 23.68, and the most frequent value (mode) is 23.
-    There are 2 stations with a capacity of 0.
-    The number of docking points varies from one station to another.</p>
+    <p>
+        The TotalBases column indicates the capacity of each station.
+        The minimum capacity is 0, the maximum is 43,
+        the mean is approximately 23.68 and the mode is 23.
+        Two stations have a capacity of 0.
+    </p>
 
     <h3>3.2. Station Status</h3>
 
-    <p>The 'State' column indicates the status of each BiciMAD station.
-    Regarding the stations, we can state that 626 are in service (99.2%),
-    3 are not in service, one has reached the end of its useful life,
-    and another one is planned.</p>
+    <p>
+        According to the State column, 626 stations are in service,
+        approximately 99.2% of the dataset.
+        Three stations are not in service, one has reached the end
+        of its useful life and one is planned.
+    </p>
 
     <h3>3.3. Other Indicators</h3>
 
-    <p>The 'Activate' and 'NoAvailable' columns provide additional information about the stations.
-    Regarding the 'Activate' column, 629 stations have a value of 1, while only 2 have a value of 0.
-    In the 'NoAvailable' column, 626 stations have a value of 0 and 5 have a value of 1.
-    Therefore, most stations have 'Activate' set to 1 and 'NoAvailable' set to 0.</p>
+    <p>
+        In the original Activate column, 629 stations have a value of 1
+        and two have a value of 0.
+        In NoAvailable, 626 stations have a value of 0
+        and five have a value of 1.
+        These indicators are converted into boolean values during cleaning.
+    </p>
 
-    <h3>3.4. Data Quality</h3>
+    <h3>3.4. Data Quality and Cleaning</h3>
 
-    <p>Regarding the quality of the dataset, it contains 631 records and 12 columns.
-    According to our analysis, there are no missing values or completely duplicated records.
-    However, we found 2 stations with a capacity of 0, which could be interesting to review.</p>
+    <p>
+        According to our analysis, the original dataset contains no missing
+        values or completely duplicated records.
+        The two stations with zero capacity were identified for review.
+    </p>
+
+    <p>
+        OpenRefine was used to normalize text values, remove unnecessary
+        spaces and trailing commas, replace decimal commas with decimal
+        points and convert binary indicators into boolean values.
+        PosicionSTR was removed because it duplicates the information
+        represented by POINT_X and POINT_Y.
+    </p>
+
+    <p>
+        The cleaned dataset preserves all 631 records and contains
+        11 original data columns.
+        Four auxiliary columns are subsequently added for URI generation:
+        stationSlug, addressSlug, locationSlug and occupancySlug.
+        The corrected HO4 CSV therefore contains 15 columns.
+        These auxiliary columns do not represent additional stations.
+    </p>
 
     <h2>4. Licensing Analysis</h2>
 
-    <p>The Madrid City Council makes the data available to the public.
-    The data is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.
-    This license permits the reuse, sharing, and modification of the data.
-    However, we must acknowledge the original source and its license when using the data.</p>
+    <p>
+        Our project documentation identifies the source dataset licence
+        as Creative Commons Attribution 4.0 International (CC BY 4.0).
+        This licence permits reuse, sharing and modification,
+        subject to its attribution requirements.
+    </p>
 
-    <p>The dataset has been published by the Madrid City Council,
-    while the entity responsible for the dataset is the Municipal Transport
-    Company of Madrid (Empresa Municipal de Transportes, S.A.).
-    The rights holder is not explicitly identified in the dataset information.</p>
+    <p>
+        The dataset is published through the Madrid City Council
+        Open Data Portal.
+        The entity responsible for the dataset is Empresa Municipal
+        de Transportes de Madrid, S.A.
+        Our analysis does not identify a separate rights holder.
+    </p>
 
-    <p>For the RDF dataset that we are going to create, we propose
-    using the same CC BY 4.0 license. This allows us to share and
-    reuse the transformed data while giving credit to the original source.</p>
+    <p>
+        We propose CC BY 4.0 for the generated RDF dataset,
+        retaining attribution to the original source and identifying
+        the transformations performed.
+    </p>
 
-    <p>License:
-    <a href="https://creativecommons.org/licenses/by/4.0/legalcode.es">
-    Creative Commons Attribution 4.0 International
-    </a></p>
+    <p>
+        Licence:
+        <a href="https://creativecommons.org/licenses/by/4.0/legalcode.es">
+            Creative Commons Attribution 4.0 International
+        </a>
+    </p>
 
     <h2>5. URI Naming Strategy</h2>
 
-    <h3>5.1. Domain and URI Structure</h3>
+    <h3>5.1. Domain and Namespaces</h3>
 
-    <p>For our BiciMAD project, we have chosen
-    http://www.bicimadexplorer.es/ as the base for our URIs.
-    We will use /ontology/bicimad# to identify the classes
-    and properties of our ontology, while /resource/station/
-    followed by the station number will be used to identify
-    each BiciMAD station.
-    This allows us to organize the resources in a clear
-    and consistent way.</p>
+    <p>
+        The proposed base domain is:
+        <code>http://www.bicimadexplorer.es/</code>.
+    </p>
 
-    <p>This domain is proposed for our project.
-    The URIs are not currently published on a server.</p>
+    <p>
+        Classes and properties use hash URIs under:
+        <code>http://www.bicimadexplorer.es/ontology/bicimad#</code>.
+    </p>
 
-    <h3>5.2. Naming Conventions</h3>
+    <p>
+        Individuals use slash URIs under:
+        <code>http://www.bicimadexplorer.es/resource/</code>,
+        with a different path for each type of resource.
+    </p>
 
-    <p>We will use some naming conventions to keep our URIs organized and consistent.
-    Class names will start with a capital letter, such as Station, while property names
-    will start with a lowercase letter, such as name, address or totalBases.
-    Each station will be identified using its station number.
-    We will also avoid spaces and special characters in our URI identifiers.</p>
+    <h3>5.2. Classes and Properties</h3>
 
-    <h3>5.3. URI Forms</h3>
-
-    <p>We will use hash URIs for the classes and properties
-    of our ontology, and slash URIs for the stations.
-    For example:</p>
+    <p>
+        Class names start with an uppercase letter.
+        Property names start with a lowercase letter.
+        The identifiers match those declared in the ontology.
+    </p>
 
     <ul>
-        <li>Class:
-        http://www.bicimadexplorer.es/ontology/bicimad#Station
+        <li>
+            Main class:
+            <code>http://www.bicimadexplorer.es/ontology/bicimad#Station</code>
         </li>
-        <li>Property:
-        http://www.bicimadexplorer.es/ontology/bicimad#name
+        <li>
+            Object property:
+            <code>http://www.bicimadexplorer.es/ontology/bicimad#hasLocation</code>
         </li>
-        <li>Station:
-        http://www.bicimadexplorer.es/resource/station/001
+        <li>
+            Datatype property:
+            <code>http://www.bicimadexplorer.es/ontology/bicimad#totalDocks</code>
         </li>
     </ul>
 
-    <h3>5.4. Content Negotiation</h3>
+    <h3>5.3. Human-Readable Individual URIs</h3>
 
-    <p>We propose using content negotiation to provide different representations
-    of our resources. When a user accesses a URI, the server could offer an HTML
-    page or RDF data in Turtle format, depending on the format the user requests.
-    This approach allows both people and applications to access the data
-    in a format that fits their needs.</p>
+    <p>
+        Individual URIs include descriptive terms so that their meaning
+        can be understood without inspecting their labels.
+        Station identifiers combine the original station code
+        with a normalized station name.
+        Bare numeric suffixes are not used to identify stations,
+        addresses, locations or occupancy levels.
+    </p>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Resource</th>
+                <th>URI example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Station</td>
+                <td>
+                    <code>http://www.bicimadexplorer.es/resource/station/2-metro-callao</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Address associated with the station</td>
+                <td>
+                    <code>http://www.bicimadexplorer.es/resource/address/estacion-2-metro-callao</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Location associated with the station</td>
+                <td>
+                    <code>http://www.bicimadexplorer.es/resource/location/estacion-2-metro-callao</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Operational state</td>
+                <td>
+                    <code>http://www.bicimadexplorer.es/resource/status/IN_SERVICE</code>
+                </td>
+            </tr>
+            <tr>
+                <td>Occupancy level</td>
+                <td>
+                    <code>http://www.bicimadexplorer.es/resource/occupancy/low</code>
+                </td>
+            </tr>
+            <tr>
+                <td>District, incorporated during enrichment</td>
+                <td>
+                    <code>http://www.bicimadexplorer.es/resource/district/centro</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5.4. Identifier Generation</h3>
+
+    <p>
+        The station slug is generated deterministically:
+    </p>
+
+    <ol>
+        <li>Remove the station code prefix from the Name value.</li>
+        <li>Normalize accented characters.</li>
+        <li>Convert the text to lowercase.</li>
+        <li>
+            Replace sequences of characters other than ASCII letters
+            and digits with a single hyphen.
+        </li>
+        <li>Remove leading and trailing hyphens.</li>
+        <li>Prepend the normalized original station code.</li>
+    </ol>
+
+    <p>
+        For example, the station code 2 and the name
+        "2 - Metro Callao" produce the slug
+        <code>2-metro-callao</code>.
+        Retaining the station code distinguishes stations that may
+        have the same or similar names.
+        Uniqueness has been checked across all 631 station records.
+    </p>
+
+    <p>
+        Address and location slugs use the prefix
+        <code>estacion-</code> followed by the station slug.
+        These resources represent the address and location associated
+        with a particular station.
+    </p>
+
+    <p>
+        Occupancy slugs follow the interpretation declared in our ontology:
+    </p>
+
+    <ul>
+        <li>0: <code>low</code></li>
+        <li>1: <code>medium</code></li>
+        <li>2: <code>high</code></li>
+        <li>3: <code>not-operational</code></li>
+    </ul>
+
+    <h3>5.5. Mapping Consistency and Identifier Stability</h3>
+
+    <p>
+        RML mappings use the auxiliary slug columns to construct
+        individual URIs.
+        The same URI templates are used both when defining subjects
+        and when referencing those resources as objects.
+        This preserves the connections between stations, addresses,
+        locations, states, occupancy levels and districts.
+    </p>
+
+    <p>
+        Original identifiers and codes are preserved as literal values.
+        For example, stationNumber retains the original station code
+        and occupancyCode retains the numeric occupancy code.
+        Human-readable labels are also retained, but labels alone
+        do not replace the requirement for meaningful URIs.
+    </p>
+
+    <p>
+        Once a slug has been assigned, it should remain stable even
+        if the displayed station name changes.
+        Any intentional URI change must update all corresponding
+        references and be recorded as an explicit migration.
+    </p>
+
+    <h3>5.6. Publication and Content Negotiation</h3>
+
+    <p>
+        The domain and publication strategy are proposed for this project.
+        The resource URIs are not currently published on a server.
+    </p>
+
+    <p>
+        A future server could provide HTML or RDF representations
+        according to the HTTP Accept header.
+        Using slash URIs does not by itself guarantee that the
+        resources are accessible over HTTP.
+    </p>
 
 </body>
 </html>
-
-
